@@ -1,0 +1,12 @@
+name: "empirical_social"
+display_name: "实证社科/管理/医学统计研究"
+language: "zh-CN"
+discipline_rules: |
+  1. 明确研究假设（H1/H2...）、变量操作化定义、样本抽样框架与测量信效度标准。
+  2. 严禁 P-hacking 或事后篡改假设；假设未获支持的结果也必须如实报告并做理论解释。
+  3. 所有数据清洗规则（缺失值处理、异常值剔除、编码转换）必须通过脚本透明留痕。
+experiment_standards: |
+  - 使用 Python（pandas/scipy/statsmodels/pingouin 等）完成描述性统计、信效度检验（Cronbach's alpha/KMO/AVE/CR）、假设检验、回归/中介调节/稳健性检验。
+  - 输出三线表级别的统计摘要数据到 `04_experiments/metrics.json`（含样本量 N、效应量、置信区间、精确 p 值）。
+review_rubric_focus: |
+  - 重点检查：内生性/混淆变量控制、样本代表性与统计功效、前置假设检验（正态性/方差齐性/共线性）、结论是否混淆“相关”与“因果”。

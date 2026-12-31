@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodexExperimentReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "summary",
+    "experiments_run",
+    "metrics_file",
+    "figures_generated",
+    "log_files",
+    "reproducibility_command",
+    "anomalies_or_limitations"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["completed", "partial", "failed"]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "experiments_run": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["exp_id", "name", "anchor_tag", "status", "key_metrics_summary", "script_path"],
+        "properties": {
+          "exp_id": { "type": "string" },
+          "name": { "type": "string" },
+          "anchor_tag": { "type": "string" },
+          "status": { "type": "string", "enum": ["passed", "failed", "skipped"] },
+          "key_metrics_summary": { "type": "string" },
+          "script_path": { "type": "string" }
+        }
+      }
+    },
+    "metrics_file": { "type": "string" },
+    "figures_generated": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "log_files": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reproducibility_command": { "type": "string" },
+    "anomalies_or_limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

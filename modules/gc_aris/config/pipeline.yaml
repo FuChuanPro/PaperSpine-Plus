@@ -1,0 +1,159 @@
+# Gemini-Codex ARIS (GC-ARIS) 核心流水线配置
+# 修改此文件即可自由定制流程模式、模型、沙箱权限、审稿阈值与回环规则。
+
+version: "2.0"
+
+# 默认运行模式:
+# - gate: 人工闸门模式（每阶段完成后暂停，等待用户确认/微调后再推进）
+# - auto: 自动闭环模式（自动推进全流程，并在审稿未达标时自动回环修订直至通过或达到上限）
+default_mode: "gate"
+
+# 默认学科配置（对应 config/profiles/<name>.yaml）
+default_profile: "general"
+
+codex:
+  # 留空则自动探测本机 OpenAI Codex 安装路径或系统 PATH 中的 codex
+  executable: ""
+  # 留空则继承 ~/.codex/config.toml 中的默认模型；也可显式指定如 "gpt-5.4" / "o3"
+  default_model: ""
+  # 按阶段覆盖模型（留空则使用 default_model）
+  stage_models:
+    data_codex: ""
+    experiments: ""
+    first_review: ""
+    second_review_codex: ""
+    review: ""
+  # 单次 Codex 任务超时时间（秒）
+  timeout_seconds: 900
+  # 是否跳过 Git 仓库检查（Windows 本地非 Git 目录建议保持 true）
+  skip_git_repo_check: true
+  # 额外透传给 `codex exec -c key=value` 的配置项
+  extra_config: []
+
+review_loop:
+  # 审稿综合评分达到此分数且无 critical 缺陷才可 ACCEPT
+  pass_score: 7.5
+  # 单个维度的最低及格线（防止某项严重短板被总分掩盖）
+  min_dimension_score: 6.5
+  # 自动闭环最大评审轮次（防止无限死循环）
+  max_review_rounds: 3
+  # 复审时是否默认使用 `codex exec resume` 继承同一审稿会话上下文
+  resume_reviewer_session: true
+  # 每次进入评审前是否强制运行程序化静态预检（auditor.py）
+  run_static_audit_before_review: true
+
+stages:
+  - id: "01_proposal"
+    name: "研究方案设计"
+    owner: "gemini"
+    dir: "01_proposal"
+    prompt: "prompts/01_proposal_gemini.md"
+    outputs:
+      - "01_proposal/proposal.md"
+      - "01_proposal/proposal_summary.xlsx"
+      - "01_proposal/data_requirements.md"
+      - "01_proposal/experiment_protocol.md"
+    next: "01b_journal_anchor"
+
+  - id: "01b_journal_anchor"
+    name: "目标期刊锚定"
+    owner: "gemini"
+    dir: "01b_journal_anchor"
+    prompt: "prompts/01b_journal_anchor_gemini.md"
+    min_targets: 1
+    max_targets: 3
+    outputs:
+      - "01b_journal_anchor/journal_targets.md"
+      - "01b_journal_anchor/journal_targets.xlsx"
+    next: "02_data"
+
+  - id: "02_data"
+    name: "同题并行数据收集与互评"
+    owner: "dual"
+    dir: "02_data"
+    gemini_prompt: "prompts/02_data_gemini.md"
+    codex_prompt: "prompts/02_data_codex.md"
+    codex_sandbox: "workspace-write"
+    codex_schema: "schemas/data_codex_output.schema.json"
+    outputs:
+      - "02_data/round_{data_round}/codex_batch/codex_data_report.json"
+      - "02_data/round_{data_round}/codex_batch/codex_round_{data_round}_report.md"
+      - "02_data/round_{data_round}/codex_batch/codex_round_{data_round}_report.xlsx"
+      - "02_data/round_{data_round}/merged/data_round_{data_round}_report.md"
+      - "02_data/round_{data_round}/merged/data_round_{data_round}_report.xlsx"
+      - "02_data/merged_data_catalog.md"
+    next: "03_draft"
+
+  - id: "03_draft"
+    name: "论文初稿撰写"
+    owner: "gemini"
+    dir: "03_draft"
+    prompt: "prompts/03_draft_gemini.md"
+    outputs:
+      - "03_draft/draft_current.md"
+      - "03_draft/draft_summary.xlsx"
+    next: "04_experiments"
+
+  - id: "04_experiments"
+    name: "实验设计与执行"
+    owner: "codex"
+    dir: "04_experiments"
+    codex_prompt: "prompts/04_experiments_codex.md"
+    codex_sandbox: "workspace-write"
+    codex_schema: "schemas/experiment_output.schema.json"
+    outputs:
+      - "04_experiments/metrics.json"
+      - "04_experiments/experiment_report.md"
+      - "04_experiments/experiment_report.xlsx"
+    next: "05_conclusion"
+
+  - id: "05_conclusion"
+    name: "实验回填与结论撰写"
+    owner: "gemini"
+    dir: "05_conclusion"
+    prompt: "prompts/05_conclusion_gemini.md"
+    outputs:
+      - "05_conclusion/manuscript_current.md"
+      - "05_conclusion/conclusion_summary.md"
+      - "05_conclusion/manuscript_check.xlsx"
+      - "00_meta/claims_ledger.jsonl"
+    next: "06a_first_review"
+
+  - id: "06a_first_review"
+    name: "严谨性初审"
+    owner: "codex"
+    dir: "06_review/first_review"
+    codex_prompt: "prompts/06a_first_review_codex.md"
+    codex_sandbox: "read-only"
+    codex_schema: "schemas/first_review_rigor.schema.json"
+    outputs:
+      - "06_review/first_review/first_review_rigor_r{round}.json"
+      - "06_review/first_review/first_review_rigor_r{round}.md"
+      - "06_review/first_review/first_review_rigor_r{round}.xlsx"
+    next: "06b_second_review"
+
+  - id: "06b_second_review"
+    name: "并行编辑二审与共识"
+    owner: "dual"
+    dir: "06_review/second_review"
+    gemini_prompt: "prompts/06b_second_review_editor_gemini.md"
+    codex_prompt: "prompts/06b_second_review_editor_codex.md"
+    codex_sandbox: "read-only"
+    codex_schema: "schemas/second_review_editorial.schema.json"
+    outputs:
+      - "06_review/second_review/gemini_editor_r{round}.json"
+      - "06_review/second_review/gemini_editor_r{round}.md"
+      - "06_review/second_review/codex_editor_r{round}.json"
+      - "06_review/second_review/codex_editor_r{round}.md"
+      - "06_review/second_review/codex_editor_r{round}.xlsx"
+      - "06_review/second_review/consensus_r{round}.md"
+      - "06_review/second_review/consensus_r{round}.xlsx"
+    next: "completed"
+
+# v1.0 旧项目仍走单级 review 及原有判决路由。
+verdict_routing:
+  ACCEPT: "completed"
+  REVISE_CONCLUSION_OR_DRAFT: "05_conclusion"
+  REVISE_EXPERIMENTS: "04_experiments"
+  REVISE_DATA: "02_data"
+  REVISE_PROPOSAL: "01_proposal"

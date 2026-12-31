@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "gcaris-codex-partner": {
+      "command": "python",
+      "args": [
+        "d:/【论文】2027 - 副本/gemini-codex-aris/mcp/codex_partner_mcp.py"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

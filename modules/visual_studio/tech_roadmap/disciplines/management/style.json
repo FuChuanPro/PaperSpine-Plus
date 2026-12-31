@@ -1,0 +1,72 @@
+{
+  "discipline": "management",
+  "name_zh": "管理学",
+  "default_theme": "mgmt_navy",
+  "themes": {
+    "mgmt_navy": {
+      "_desc": "工商管理/会计财务/MBA通用：深海军蓝阶段条 + 冰川灰蓝底 + 暖琥珀重点",
+      "stage_bg": "#1E3A5F", "stage_fg": "#FFFFFF",
+      "panel_bg": "#F2F5F9", "panel_border": "#B0C1D4",
+      "box_bg": "#FFFFFF", "box_border": "#4A6B8A", "box_fg": "#1C242B",
+      "head_bg": "#DCE6F1",
+      "key_bg": "#FDF2E6", "key_border": "#B85D19",
+      "group_border": "#6F8CA8", "group_bg": "#FAFBFD", "group_title_bg": "#1E3A5F", "group_title_fg": "#FFFFFF",
+      "arrow": "#233C59", "side_fg": "#1E3A5F", "side_border": "#6F8CA8",
+      "result_bg": "#E4EDF6", "data_bg": "#FFFFFF"
+    },
+    "mgmt_slate": {
+      "_desc": "公共管理/MPA/政策与案例扎根：深石板青 + 极浅灰底 + 暖铜重点",
+      "stage_bg": "#2C4A52", "stage_fg": "#FFFFFF",
+      "panel_bg": "#F4F6F7", "panel_border": "#B2C2C7",
+      "box_bg": "#FFFFFF", "box_border": "#52717A", "box_fg": "#1C242B",
+      "head_bg": "#DFEAED",
+      "key_bg": "#FBF1E4", "key_border": "#9E622B",
+      "group_border": "#74929B", "group_bg": "#FBFDFD", "group_title_bg": "#2C4A52", "group_title_fg": "#FFFFFF",
+      "arrow": "#274148", "side_fg": "#2C4A52", "side_border": "#74929B",
+      "result_bg": "#E6EFF1", "data_bg": "#FFFFFF"
+    },
+    "mgmt_indigo": {
+      "_desc": "管理科学与工程/供应链优化/仿真与信息系统：深靛蓝 + 青绿重点",
+      "stage_bg": "#2B3A67", "stage_fg": "#FFFFFF",
+      "panel_bg": "#F3F4F9", "panel_border": "#B2B8D4",
+      "box_bg": "#FFFFFF", "box_border": "#52608C", "box_fg": "#1C2230",
+      "head_bg": "#E0E4F2",
+      "key_bg": "#E5F3EF", "key_border": "#2A7B6F",
+      "group_border": "#7582AB", "group_bg": "#FBFCFE", "group_title_bg": "#2A6B62", "group_title_fg": "#FFFFFF",
+      "arrow": "#253359", "side_fg": "#2B3A67", "side_border": "#7582AB",
+      "result_bg": "#E6EAF5", "data_bg": "#FFFFFF"
+    },
+    "mono": {
+      "_desc": "学位论文黑白打印归档版：白底黑框，重点框加粗",
+      "stage_bg": "#FFFFFF", "stage_fg": "#000000", "stage_border": "#000000",
+      "panel_bg": "#FFFFFF", "panel_border": "#808080",
+      "box_bg": "#FFFFFF", "box_border": "#000000", "box_fg": "#000000",
+      "head_bg": "#E6E6E6",
+      "key_bg": "#FFFFFF", "key_border": "#000000", "key_border_width": "1.6pt",
+      "group_border": "#000000", "group_bg": "#FFFFFF", "group_title_bg": "#FFFFFF", "group_title_fg": "#000000",
+      "group_title_border": "#000000",
+      "arrow": "#000000", "side_fg": "#000000", "side_border": "#000000",
+      "result_bg": "#F0F0F0", "data_bg": "#FFFFFF"
+    }
+  },
+  "subfield_theme": {
+    "panel_econometrics": "mgmt_navy",
+    "survey_sem": "mgmt_navy",
+    "grounded_case": "mgmt_slate",
+    "or_simulation": "mgmt_indigo",
+    "evaluation_decision": "mgmt_indigo",
+    "mba_mpa_practice": "mgmt_slate",
+    "mixed_methods": "mgmt_navy"
+  },
+  "typography": {
+    "width_mm": {"single_page_portrait": 150, "default": 160, "landscape": 230},
+    "fs_body": "8.5pt", "fs_head": "9.5pt", "fs_stage": "10.5pt", "fs_title": "12pt",
+    "min_font_pt": 7.5,
+    "latin_font": "Times New Roman", "cjk_body": "SimSun", "cjk_heading": "SimHei"
+  },
+  "density_by_degree": {
+    "bachelor": {"stages": [4, 4], "nodes": [10, 18], "parallel_branches_max": 3},
+    "master":   {"stages": [4, 5], "nodes": [16, 32], "parallel_branches_max": 3},
+    "doctor":   {"stages": [5, 6], "nodes": [28, 50], "parallel_branches_max": 4}
+  }
+}

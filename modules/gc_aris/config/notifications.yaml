@@ -1,0 +1,83 @@
+# GC-ARIS 智能桌面通知与游戏免打扰配置
+# 可按需随时修改，保存后监控台自动生效。
+
+enabled: true
+sound: true
+poll_interval_seconds: 3
+cooldown_seconds: 15
+
+# 当任一 Harness（Antigravity/Gemini 或 Codex/GPT）从「正在回复」切换到以下状态时触发弹窗
+notify_on_states:
+  - "completed"
+  - "waiting_for_user"
+  - "quota_exceeded"
+  - "failed"
+
+# 前端检测到正在玩游戏时自动静音免打扰
+suppress_during_fullscreen_game: true
+
+# 退出游戏回到桌面后，是否把游戏期间积压的完成/待答复提醒汇总补发一次
+deliver_suppressed_after_game: true
+
+# 全屏但不算游戏的常见办公/开发/浏览软件白名单（小写进程名）
+non_game_fullscreen_allowlist:
+  - "explorer.exe"
+  - "chrome.exe"
+  - "msedge.exe"
+  - "firefox.exe"
+  - "brave.exe"
+  - "opera.exe"
+  - "arc.exe"
+  - "code.exe"
+  - "cursor.exe"
+  - "antigravity.exe"
+  - "codex.exe"
+  - "windowsterminal.exe"
+  - "powershell.exe"
+  - "pwsh.exe"
+  - "cmd.exe"
+  - "wps.exe"
+  - "winword.exe"
+  - "excel.exe"
+  - "powerpnt.exe"
+  - "acrobat.exe"
+  - "obsidian.exe"
+  - "notion.exe"
+  - "wechat.exe"
+  - "weixin.exe"
+  - "qq.exe"
+  - "feishu.exe"
+  - "lark.exe"
+  - "dingtalk.exe"
+  - "vlc.exe"
+  - "potplayermini64.exe"
+  - "doubao.exe"
+
+# 即使以窗口化运行也视作游戏的进程关键词（小写子串匹配，可自行增删）
+known_game_process_keywords:
+  - "win64-shipping"
+  - "genshin"
+  - "yuanshen"
+  - "starrail"
+  - "zenlesszonezero"
+  - "wuthering"
+  - "valorant"
+  - "league of legends"
+  - "cs2.exe"
+  - "dota2.exe"
+  - "eldenring"
+  - "cyberpunk2077"
+  - "tslgame"
+  - "r5apex"
+  - "overwatch"
+  - "naraka"
+  - "deltaforce"
+  - "gta5"
+  - "rdr2"
+  - "minecraft"
+  - "honkai"
+  - "palworld"
+  - "baldursgate"
+  - "monsterhunter"
+  - "helldivers"
+  - "steamapps"

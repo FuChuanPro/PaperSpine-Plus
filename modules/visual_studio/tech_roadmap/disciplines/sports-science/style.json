@@ -1,0 +1,59 @@
+{
+  "discipline": "sports-science",
+  "name_zh": "体育学",
+  "default_theme": "sport_blue",
+  "themes": {
+    "sport_blue": {
+      "_desc": "体育人文社科/全民健身/运动科学通用：深海蓝阶段条 + 浅天蓝底 + 活力橙重点",
+      "stage_bg": "#1B4965", "stage_fg": "#FFFFFF",
+      "panel_bg": "#F1F6FA", "panel_border": "#A8C3D6",
+      "box_bg": "#FFFFFF", "box_border": "#467799", "box_fg": "#1A232B",
+      "head_bg": "#D9E8F2",
+      "key_bg": "#FDF0E4", "key_border": "#C96A22",
+      "group_border": "#6F9AB8", "group_bg": "#FAFDFE", "group_title_bg": "#1B4965", "group_title_fg": "#FFFFFF",
+      "arrow": "#204056", "side_fg": "#1B4965", "side_border": "#6F9AB8",
+      "result_bg": "#E2EFF7", "data_bg": "#FFFFFF"
+    },
+    "sport_teal": {
+      "_desc": "全民健身/体育教学/运动康复与健康促进：深松青 + 浅青底 + 暖琥珀重点",
+      "stage_bg": "#1E5B53", "stage_fg": "#FFFFFF",
+      "panel_bg": "#F0F7F5", "panel_border": "#A3CBC2",
+      "box_bg": "#FFFFFF", "box_border": "#45857A", "box_fg": "#1A2624",
+      "head_bg": "#D7ECE7",
+      "key_bg": "#FCF2DF", "key_border": "#BE7E20",
+      "group_border": "#6FA79D", "group_bg": "#F9FDFC", "group_title_bg": "#1E5B53", "group_title_fg": "#FFFFFF",
+      "arrow": "#1E4B45", "side_fg": "#1E5B53", "side_border": "#6FA79D",
+      "result_bg": "#E2F2EE", "data_bg": "#FFFFFF"
+    },
+    "mono": {
+      "_desc": "学位论文黑白打印归档版：白底黑框，重点框加粗",
+      "stage_bg": "#FFFFFF", "stage_fg": "#000000", "stage_border": "#000000",
+      "panel_bg": "#FFFFFF", "panel_border": "#808080",
+      "box_bg": "#FFFFFF", "box_border": "#000000", "box_fg": "#000000",
+      "head_bg": "#E6E6E6",
+      "key_bg": "#FFFFFF", "key_border": "#000000", "key_border_width": "1.6pt",
+      "group_border": "#000000", "group_bg": "#FFFFFF", "group_title_bg": "#FFFFFF", "group_title_fg": "#000000",
+      "group_title_border": "#000000",
+      "arrow": "#000000", "side_fg": "#000000", "side_border": "#000000",
+      "result_bg": "#F0F0F0", "data_bg": "#FFFFFF"
+    }
+  },
+  "subfield_theme": {
+    "sport_humanities_swot": "sport_blue",
+    "mass_fitness_policy": "sport_teal",
+    "sport_training_experiment": "sport_blue",
+    "biomechanics_physiology": "sport_blue",
+    "pe_teaching_intervention": "sport_teal"
+  },
+  "typography": {
+    "width_mm": {"single_page_portrait": 150, "default": 160, "landscape": 230},
+    "fs_body": "8.5pt", "fs_head": "9.5pt", "fs_stage": "10.5pt", "fs_title": "12pt",
+    "min_font_pt": 7.5,
+    "latin_font": "Times New Roman", "cjk_body": "SimSun", "cjk_heading": "SimHei"
+  },
+  "density_by_degree": {
+    "bachelor": {"stages": [4, 4], "nodes": [10, 18], "parallel_branches_max": 3},
+    "master":   {"stages": [4, 5], "nodes": [16, 32], "parallel_branches_max": 4},
+    "doctor":   {"stages": [5, 6], "nodes": [26, 48], "parallel_branches_max": 4}
+  }
+}

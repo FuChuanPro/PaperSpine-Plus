@@ -1,0 +1,73 @@
+{
+  "discipline": "agronomy",
+  "name_zh": "农学",
+  "default_theme": "agri_green",
+  "themes": {
+    "agri_green": {
+      "_desc": "作物/栽培/资环通用：墨绿阶段条 + 浅绿底 + 麦黄重点（最常见）",
+      "stage_bg": "#3B6B35", "stage_fg": "#FFFFFF",
+      "panel_bg": "#F2F7EE", "panel_border": "#A9C39B",
+      "box_bg": "#FFFFFF", "box_border": "#5E8A4F", "box_fg": "#1A1A1A",
+      "head_bg": "#DDEBD3",
+      "key_bg": "#FBF0D5", "key_border": "#B7862B",
+      "group_border": "#7FA36E", "group_bg": "#FBFDF9", "group_title_bg": "#3B6B35", "group_title_fg": "#FFFFFF",
+      "arrow": "#33502D", "side_fg": "#3B6B35", "side_border": "#7FA36E",
+      "result_bg": "#E6F0DF", "data_bg": "#FFFFFF"
+    },
+    "agri_earth": {
+      "_desc": "土壤/植物营养/农业生态：大地棕 + 叶绿，体现“土—肥—作物”",
+      "stage_bg": "#6B4F32", "stage_fg": "#FFFFFF",
+      "panel_bg": "#F7F3EC", "panel_border": "#C9B79C",
+      "box_bg": "#FFFFFF", "box_border": "#8A6D4A", "box_fg": "#1A1A1A",
+      "head_bg": "#EEE4D3",
+      "key_bg": "#E5F0DC", "key_border": "#4E7F3F",
+      "group_border": "#A68C69", "group_bg": "#FDFBF7", "group_title_bg": "#4E7F3F", "group_title_fg": "#FFFFFF",
+      "arrow": "#4A3824", "side_fg": "#6B4F32", "side_border": "#A68C69",
+      "result_bg": "#EFE7DA", "data_bg": "#FFFFFF"
+    },
+    "agri_blue": {
+      "_desc": "遗传育种/分子/植保：藏青 + 青绿，偏分子生物学审美",
+      "stage_bg": "#24496B", "stage_fg": "#FFFFFF",
+      "panel_bg": "#F0F5F7", "panel_border": "#A3BCC9",
+      "box_bg": "#FFFFFF", "box_border": "#3F6E8C", "box_fg": "#1A1A1A",
+      "head_bg": "#D9E7EE",
+      "key_bg": "#E3F1EA", "key_border": "#2F8062",
+      "group_border": "#6F96AB", "group_bg": "#FAFCFD", "group_title_bg": "#2F6E62", "group_title_fg": "#FFFFFF",
+      "arrow": "#22384D", "side_fg": "#24496B", "side_border": "#6F96AB",
+      "result_bg": "#E1ECF2", "data_bg": "#FFFFFF"
+    },
+    "mono": {
+      "_desc": "学位论文黑白打印归档版：白底黑线，阶段条白底黑框，重点框加粗",
+      "stage_bg": "#FFFFFF", "stage_fg": "#000000", "stage_border": "#000000",
+      "panel_bg": "#FFFFFF", "panel_border": "#808080",
+      "box_bg": "#FFFFFF", "box_border": "#000000", "box_fg": "#000000",
+      "head_bg": "#E6E6E6",
+      "key_bg": "#FFFFFF", "key_border": "#000000", "key_border_width": "1.6pt",
+      "group_border": "#000000", "group_bg": "#FFFFFF", "group_title_bg": "#FFFFFF", "group_title_fg": "#000000",
+      "group_title_border": "#000000",
+      "arrow": "#000000", "side_fg": "#000000", "side_border": "#000000",
+      "result_bg": "#F0F0F0", "data_bg": "#FFFFFF"
+    }
+  },
+  "subfield_theme": {
+    "crop_cultivation": "agri_green",
+    "breeding_genetics": "agri_blue",
+    "plant_protection": "agri_blue",
+    "soil_nutrition": "agri_earth",
+    "horticulture": "agri_green",
+    "smart_agri_remote_sensing": "agri_blue",
+    "agro_ecology": "agri_earth",
+    "seed_science": "agri_green"
+  },
+  "typography": {
+    "width_mm": {"single_page_portrait": 150, "default": 160, "landscape": 230},
+    "fs_body": "8.5pt", "fs_head": "9.5pt", "fs_stage": "10.5pt", "fs_title": "12pt",
+    "min_font_pt": 7.5,
+    "latin_font": "Times New Roman", "cjk_body": "SimSun", "cjk_heading": "SimHei"
+  },
+  "density_by_degree": {
+    "bachelor": {"stages": [4, 5], "nodes": [10, 22], "parallel_branches_max": 3},
+    "master":   {"stages": [5, 6], "nodes": [20, 40], "parallel_branches_max": 4},
+    "doctor":   {"stages": [5, 7], "nodes": [35, 65], "parallel_branches_max": 5}
+  }
+}

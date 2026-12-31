@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodexDataCollectionReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "summary",
+    "datasets",
+    "scripts_created",
+    "quality_checks",
+    "open_gaps",
+    "next_recommendations"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["completed", "partial", "blocked"]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "path", "source", "row_count", "schema_summary", "sha256"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "path": { "type": "string" },
+          "source": { "type": "string" },
+          "row_count": { "type": "integer" },
+          "schema_summary": { "type": "string" },
+          "sha256": { "type": "string" }
+        }
+      }
+    },
+    "scripts_created": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "quality_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check_name", "passed", "detail"],
+        "properties": {
+          "check_name": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "open_gaps": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "next_recommendations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

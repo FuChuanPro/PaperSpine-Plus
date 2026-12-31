@@ -1,0 +1,32 @@
+{
+  "name": "demo_phd_rice_QTL",
+  "title": "",
+  "theme": "agronomy:agri_blue",
+  "width_mm": 160,
+  "stages": [
+    {"label": "科学问题", "side": "第1章", "rows": [
+      [{"text": "水稻穗粒数遗传基础不清，优异等位基因缺乏", "kind": "key"}],
+      [{"text": "假说：主效QTL通过调控细胞分裂素代谢影响穗分化", "kind": "hyp"}]
+    ]},
+    {"label": "材料与表型", "side": "第2章", "rows": [
+      [{"text": "亲本：×× / ××", "note": "穗粒数差异极显著"},
+       {"text": "RIL群体（F_{8}，n=240）", "kind": "data"},
+       {"text": "多环境表型鉴定", "note": "3年×2点，BLUP、遗传力"}]
+    ]},
+    {"label": "定位与克隆", "side": "第3章\n第4章", "rows": [
+      [{"id": "qtl", "text": "QTL初定位", "note": "GBS高密度图谱 + ICIM"}],
+      [{"text": "精细定位", "note": "重组单株筛选，[[2.1 Mb → 86 kb]]"},
+       {"text": "转录组分析", "note": "幼穗RNA-seq，DEGs"}],
+      [{"id": "cand", "text": "候选基因 *qGN7*", "kind": "key", "note": "区间基因 ∩ DEGs ∩ 序列变异"}]
+    ]},
+    {"label": "功能验证", "side": "第5章", "rows": [
+      [{"title": "遗传学证据", "rows": [[{"text": "CRISPR敲除"}, {"text": "过表达/互补"}]]},
+       {"title": "分子机制", "rows": [[{"text": "亚细胞定位"}, {"text": "Y2H / BiFC"}]]}],
+      [{"id": "mech", "text": "阐明 *qGN7* 调控穗粒数的分子机制", "kind": "result"}]
+    ]},
+    {"label": "育种利用", "side": "第6章", "rows": [
+      [{"text": "单倍型分析与KASP标记开发"}, {"text": "分子标记辅助选择（MAS）"}]
+    ]}
+  ],
+  "edges": [["mech", "cand", {"route": "right", "style": "dashed", "label": "反馈验证"}]]
+}

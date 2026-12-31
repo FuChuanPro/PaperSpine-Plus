@@ -1,0 +1,14 @@
+name: "general"
+display_name: "通用学术研究"
+language: "zh-CN"
+discipline_rules: |
+  1. 严格区分“事实观察”“实验实测结果”与“理论推演”，严禁伪造文献、数据或实验指标。
+  2. 所有实验和统计分析必须附带可复现的脚本、随机种子与原始输出日志。
+  3. 初稿阶段在实验结果尚未产出时，必须使用 `<!-- EXP_ANCHOR: exp_id -->` 显式标记待回填位置，严禁提前编造占位数字。
+  4. 结论中的每一条关键量化表述，都必须在 `00_meta/claims_ledger.jsonl` 中映射到具体证据路径。
+experiment_standards: |
+  - 至少包含清晰的问题定义、合理基线（Baseline）对比、关键消融/敏感性检验。
+  - 所有关键指标以机器可读格式写入 `04_experiments/metrics.json`，并保存控制台日志到 `04_experiments/logs/`。
+review_rubric_focus: |
+  - Evidence-to-Claim 一致性：正文数字与 `metrics.json` 及原始日志逐一比对，发现任何未经证据支持的夸大表述立即标为 critical。
+  - 方法严谨性：检查数据泄漏、基线不公、样本量不足、统计方法误用与逻辑跳跃。

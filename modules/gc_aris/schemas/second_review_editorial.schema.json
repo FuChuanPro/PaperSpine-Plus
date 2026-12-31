@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SecondReviewEditorial",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "target_journal", "journal_fit", "editorial_acceptance_potential", "innovation_edge_score",
+    "innovation_assessment", "anti_defensiveness_check", "priority_revisions", "verdict"
+  ],
+  "properties": {
+    "target_journal": {"type": "string", "minLength": 1, "pattern": "\\S", "description": "本轮实际采用的主投期刊全名。"},
+    "journal_fit": {
+      "type": "string", "minLength": 1,
+      "description": "按目标期刊读者、学科议题、体例、篇幅和引文要求评估契合度。"
+    },
+    "editorial_acceptance_potential": {"type": "number", "minimum": 0, "maximum": 10},
+    "innovation_edge_score": {"type": "number", "minimum": 0, "maximum": 10},
+    "innovation_assessment": {
+      "type": "string", "minLength": 1,
+      "description": "指出具体理论贡献、学术增量及论证主线的说服力。"
+    },
+    "anti_defensiveness_check": {
+      "type": "object",
+      "description": "若发现过度防御，逐条指出问题位置及保留有据创新贡献的积极改写建议。",
+      "additionalProperties": false,
+      "required": ["overly_defensive", "warnings", "positive_reframing_suggestions"],
+      "properties": {
+        "overly_defensive": {"type": "boolean"},
+        "warnings": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "positive_reframing_suggestions": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "priority_revisions": {
+      "type": "array", "description": "按对录用潜力的预期提升排序，给出可执行修改。",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "verdict": {"type": "string", "enum": ["ACCEPT", "MINOR_REVISION", "MAJOR_REVISION", "REJECT"]}
+  }
+}

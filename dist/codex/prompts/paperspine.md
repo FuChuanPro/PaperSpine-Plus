@@ -32,3 +32,14 @@ Treat invocation arguments as the user's instructions or target hint, preserving
 valid existing materials, configuration, selections and versions. Continue the
 same task through actual writing, target-venue formatting, independent review,
 preview/download and requested revision.
+
+In the unified studio branch (`UNIFIED_ARCHITECTURE.md`), Codex can also
+collaborate across the integrated modules via `python modules/unified_cli.py`:
+- `dissolve`: run `scripts/defensive_dissolution_check.py` to enforce zero
+  numeric/citation tampering and anti-inflation invariants while dissolving
+  over-defensive prose;
+- `aris`: execute GC-ARIS dual-engine stages (`02_data`, `04_experiments`,
+  `06a_first_review`, `06b_second_review`) under strict sandbox and JSON Schema
+  contracts (`modules/codex_collab/CODEX_COLLAB_PROTOCOL.md`);
+- `visual_studio`: coordinate data outputs for classic 2015–2022 publication
+  figures, three-line tables, and editable technical roadmaps.

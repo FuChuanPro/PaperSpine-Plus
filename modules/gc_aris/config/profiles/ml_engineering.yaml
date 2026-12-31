@@ -1,0 +1,13 @@
+name: "ml_engineering"
+display_name: "计算机/AI/工科算法研究"
+language: "zh-CN"
+discipline_rules: |
+  1. 明确问题形式化定义、符号表、算法伪代码与时间/空间复杂度分析。
+  2. 数据划分必须严防训练集/验证集/测试集信息泄漏（Data Leakage），明确随机种子与多次重复实验（如 >=3 seeds）的均值与标准差。
+  3. 严禁虚构 SOTA 对比数据；无法本地复现的超大规模基线须明确标注引用来源或改用公平可控的本地基线。
+experiment_standards: |
+  - 使用 Python 脚本自动化运行实验，固定 random seed，记录硬件环境、依赖版本、超参数与运行耗时。
+  - 必备模块：主对比实验（Main Results）、消融实验（Ablation Study）、超参/鲁棒性敏感性分析、可视化图表（保存至 `04_experiments/figures/`）。
+  - 所有指标结构化写入 `04_experiments/metrics.json`（含 mean/std 与实验配置哈希）。
+review_rubric_focus: |
+  - 重点检查：数据泄漏、评估指标选择是否贴合任务、消融实验是否覆盖每个核心创新模块、计算开销与增益是否匹配、图表与正文数据是否完全一致。
