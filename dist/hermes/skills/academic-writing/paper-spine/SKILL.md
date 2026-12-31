@@ -229,7 +229,7 @@ Read [contribution.md](references/contribution.md), [semantic-confirmation.md](r
 
 ### 4. Outline, writing and figures
 
-For `build_from_materials`, read [build.md](references/build.md); for rewriting, read [rewrite.md](references/rewrite.md). Apply [editorial-completeness.md](references/editorial-completeness.md) and [assertive-scientific-writing.md](references/assertive-scientific-writing.md). Write a complete evidence-bound argument, not a summary or template shell.
+For `build_from_materials`, read [build.md](references/build.md); for rewriting, read [rewrite.md](references/rewrite.md). Apply [editorial-completeness.md](references/editorial-completeness.md), [assertive-scientific-writing.md](references/assertive-scientific-writing.md) and [defensive-dissolution.md](references/defensive-dissolution.md). Write a complete evidence-bound argument calibrated to the target venue, not a summary, defensive audit log, or template shell.
 
 Before figures, read [scientific-figure-workflow.md](references/scientific-figure-workflow.md), [figure-story.md](references/figure-story.md) and [figure-reference-mapping.md](references/figure-reference-mapping.md). Map actual results to questions and assign each useful job—cohort, primary finding, comparison, uncertainty/validation, robustness/subgroup and explanation—to a figure, table, prose, supplement or justified omission. No quota: merge duplicates, but do not let the current folder or one omnibus plot define the story. View matched references before design.
 

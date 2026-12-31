@@ -41,6 +41,14 @@ Limitations should identify the few constraints that change interpretation or
 generalizability. Do not add ritual disclaimers for every ordinary design choice.
 A concise, specific limitation is stronger than pervasive defensive prose.
 
+## Defensive-Writing Dissolution and Venue Calibration
+
+When a draft or AI-assisted revision exhibits audit-style hedging, ritual
+disclaimers, null-first framing, premature cold-watering, or venue-tone
+mismatch, apply [defensive-dissolution.md](defensive-dissolution.md) and run
+`scripts/defensive_dissolution_check.py` to diagnose D1–D6 patterns and verify
+numeric fidelity and anti-inflation invariants before independent review.
+
 ## Organize the argument around the earned result
 
 Use the closest actually read work to state what the study adds under the
